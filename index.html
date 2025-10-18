@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdullox — Shaxsiy Portfolio</title>
+  <meta name="description" content="Abdullox Mamatolipov — Frontend developer. Responsive, interactive portfolio.">
+  <style>
+    :root{
+      --bg-1: #0b1020;
+      --bg-2: #071226;
+      --card: rgba(255,255,255,0.04);
+      --muted: #9aa4b2;
+      --accent1: #6ee7b7;
+      --accent2: #60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --text: #e6eef6;
+      --maxw: 1100px;
+      --radius: 16px;
+      --trans: 300ms cubic-bezier(.2,.9,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent), linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;justify-content:center;padding:28px;
+    }
+
+    .wrap{width:100%;max-width:var(--maxw)}
+
+    /* NAV */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 6px;margin-bottom:18px;position:sticky;top:18px;z-index:40}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#042938;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .brand h1{margin:0;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;transition:var(--trans)}
+    nav a:hover{color:var(--text);background:var(--glass);transform:translateY(-3px)}
+
+    /* toggle */
+    .controls{display:flex;gap:8px;align-items:center}
+    .toggle{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px;cursor:pointer}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:center;margin-bottom:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:26px;border-radius:var(--radius);box-shadow:0 12px 40px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+    .intro h2{margin:0 0 8px 0;font-size:30px;line-height:1.1}
+    .intro p{color:var(--muted);margin:0 0 16px 0}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,0.06);cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#042938}
+    .btn-outline{background:transparent;color:var(--text)}
+
+    /* floating accent */
+    .accent-blob{position:absolute;right:-120px;top:-40px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(110,231,183,0.12), transparent 30%), linear-gradient(135deg, rgba(96,165,250,0.06), transparent);filter:blur(36px);pointer-events:none;transform:translateZ(0)}
+
+    /* PROFILE */
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+    .avatar{width:128px;height:128px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--accent1));color:#021022}
+    .profile h3{margin:0}
+    .muted{color:var(--muted)}
+
+    /* SECTIONS */
+    section{margin-bottom:26px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{position:relative;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));transition:transform var(--trans), box-shadow var(--trans);overflow:hidden}
+    .project:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+    .project h4{margin:0 0 8px 0}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project .meta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:600;color:var(--muted);font-size:13px}
+    .project a.link{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent2);text-decoration:none}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    form input, form textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);resize:vertical}
+    form button{margin-top:10px}
+
+    /* Reveal animations (hidden -> show) */
+    .reveal{opacity:0;transform:translateY(18px) scale(.99);transition:opacity 600ms ease, transform 600ms cubic-bezier(.2,.9,.2,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Footer */
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+    }
+    @media (max-width:600px){
+      .projects{grid-template-columns:1fr}
+      .avatar{width:100px;height:100px}
+      .logo{width:48px;height:48px}
+      .intro h2{font-size:22px}
+      body{padding:16px}
+    }
+
+    /* subtle motion */
+    @keyframes floaty {0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .avatar{animation:floaty 6s ease-in-out infinite}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AM</div>
+        <div>
+          <h1>Abdullox Mamatolipov</h1>
+          <div class="muted">Frontend developer · UI enthusiast</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="toggle" id="modeToggle" title="Toggle light/dark">🌗</button>
+      </div>
+    </header>
+
+    <div class="accent-blob" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <main class="hero">
+      <div class="card intro reveal">
+        <h2>Salom! Men <strong>Abdullox</strong> — 18 yosh, Web developer.</h2>
+        <p>Men dasturlashga qiziqaman va hozirda AI yordamida veb-saytlar yarataman — tez va samarali. HTML, CSS va JavaScript asosida interaktiv, responsiv va jozibador interfeyslar ishlab chiqaman.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">Loyihalarim</a>
+          <a class="btn btn-outline" href="#contact">Bog'lanish</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">AI-integratsiya</span>
+        </div>
+      </div>
+
+      <aside class="card profile reveal">
+        <div class="avatar">A</div>
+        <h3>Abdullox Mamatolipov</h3>
+        <p class="muted">Toshkent, O'zbekiston</p>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <a class="btn" href="https://github.com/DeveloperAbdullox" target="_blank">GitHub</a>
+          <a class="btn" href="#contact">Xabar</a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about" class="card reveal">
+      <div class="section-head">
+        <h3>About — Men haqida</h3>
+        <div class="muted">Qisqacha</div>
+      </div>
+      <p class="muted">Men 18 yoshdaman, dasturlashga qiziqaman va AI bilan integratsiyalangan web-saytlar yarataman. Loyiha ishlab chiqishda samaradorlik va yaxshi UI muhim — men har doim foydalanuvchi tajribasini birinchi o'ringa qo'yaman.</p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <h3>Projects — Loyihalar</h3>
+        <div class="muted">So'nggi ishlanmalar</div>
+      </div>
+
+      <div class="projects">
+        <article class="project reveal">
+          <h4>Shaxsiy Portfolio</h4>
+          <p class="muted">Mening ishlarimni va ko'nikmalarimni ko'rsatadigan shaxsiy veb-sayt — responsiv va interaktiv.</p>
+          <div class="meta">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <a class="link" href="https://github.com/DeveloperAbdullox" target="_blank">GitHub</a>
+        </article>
+
+        <article class="project reveal">
+          <h4>Portfolio</h4>
+          <p class="muted">Men yaratgan boshqa portfolio versiyalari va namunalari, GitHub repository orqali ko'rish mumkin.</p>
+          <div class="meta">
+            <span class="tag">Responsive</span>
+            <span class="tag">Animations</span>
+          </div>
+          <a class="link" href="https://github.com/DeveloperAbdullox" target="_blank">GitHub</a>
+        </article>
+
+        <article class="project reveal">
+          <h4>AI Website (work-in-progress)</h4>
+          <p class="muted">AI yordamida kontent va javoblarni avtomatik yaratishga mo'ljallangan interaktiv loyiha.</p>
+          <div class="meta">
+            <span class="tag">AI</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <a class="link" href="https://github.com/DeveloperAbdullox" target="_blank">GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-head">
+        <h3>Contact — Bog'lanish</h3>
+        <div class="muted">Email yoki telegram orqali</div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <form id="contactForm">
+            <label class="muted">Ism</label>
+            <input type="text" id="name" placeholder="Ismingiz" required>
+
+            <label class="muted">Email</label>
+            <input type="email" id="email" placeholder="email@misol.com" required>
+
+            <label class="muted">Xabar</label>
+            <textarea id="message" rows="5" placeholder="Xabaringizni yozing..." required></textarea>
+
+            <button class="btn btn-primary" type="submit">Yuborish</button>
+            <div id="formMsg" class="muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4>Kontakt ma'lumotlar</h4>
+          <p class="muted">Email: <strong>abdulloxmamatolipov1@gmail.com</strong></p>
+          <p class="muted">Telefon: <strong>+998 94 367 57 61</strong></p>
+          <p class="muted">Github: <a href="https://github.com/DeveloperAbdullox" target="_blank">DeveloperAbdullox</a></p>
+          <p class="muted">Telegram: <strong>@abdullox_13o7</strong></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© 2025 Abdullox Mamatolipov — Barcha huquqlar himoyalangan.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Light / Dark mode (simple: invert colors for demo)
+    const modeBtn = document.getElementById('modeToggle');
+    modeBtn.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('light-mode');
+      if(document.documentElement.classList.contains('light-mode')){
+        document.documentElement.style.setProperty('--bg-1','#f7fafc');
+        document.documentElement.style.setProperty('--bg-2','#eef2ff');
+        document.documentElement.style.setProperty('--text','#021022');
+        document.documentElement.style.setProperty('--muted','#506070');
+      } else {
+        document.documentElement.style.setProperty('--bg-1','#0b1020');
+        document.documentElement.style.setProperty('--bg-2','#071226');
+        document.documentElement.style.setProperty('--text','#e6eef6');
+        document.documentElement.style.setProperty('--muted','#9aa4b2');
+      }
+    });
+
+    // Scroll reveal with IntersectionObserver
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    // Simple mobile nav show/hide (if nav hidden)
+    // If nav not visible on small screens, add toggle via brand logo click
+    const nav = document.querySelector('nav');
+    const brand = document.querySelector('.brand');
+    brand.addEventListener('click', ()=>{
+      if(window.innerWidth <= 980){
+        nav.style.display = (nav.style.display === 'flex') ? '' : 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.right = '18px';
+        nav.style.top = '70px';
+        nav.style.background = 'var(--card)';
+        nav.style.padding = '10px';
+      }
+    });
+
+    // Simple contact form validation + mock submit
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.textContent = "Iltimos, barcha maydonlarni to'ldiring.";
+        return;
+      }
+      if(!/^\\S+@\\S+\\.\\S+$/.test(email)){
+        formMsg.textContent = "Iltimos, to'g'ri email kiriting.";
+        return;
+      }
+      formMsg.textContent = 'Xabaringiz qabul qilindi — rahmat!';
+      form.reset();
+    });
+
+    // Small hover tilt effect for project cards
+    document.querySelectorAll('.project').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const cx = rect.width/2;
+        const cy = rect.height/2;
+        const dx = (x - cx)/cx;
+        const dy = (y - cy)/cy;
+        card.style.transform = `perspective(800px) rotateX(${(-dy*6)}deg) rotateY(${(dx*6)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = '';
+      });
+    });
+
+    // Update footer year automatically
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const footer = document.querySelector('footer div');
+      const year = new Date().getFullYear();
+      footer.innerHTML = `© ${year} Abdullox Mamatolipov — Barcha huquqlar himoyalangan.`;
+    });
+  </script>
+</body>
+</html>
